@@ -14,22 +14,22 @@ export const PROFILE = {
 };
 
 export const CHAPTERS = [
-  { id: "00", label: "THE PROTAGONIST", target: "#ch-00" },
-  { id: "01", label: "EXPERIENCE", target: "#ch-01" },
-  { id: "02", label: "AI & 3D ARSENAL", target: "#ch-02" },
-  { id: "03", label: "FEATURED BUILDS", target: "#ch-03" },
-  { id: "04", label: "RESEARCH & EDUCATION", target: "#ch-04" },
-  { id: "05", label: "INITIATE CONTACT", target: "#ch-05" },
+  { id: "00", label: "THE PROTAGONIST", shortLabel: "HERO", target: "#ch-00" },
+  { id: "01", label: "EXPERIENCE", shortLabel: "EXP", target: "#ch-01" },
+  { id: "02", label: "AI & 3D ARSENAL", shortLabel: "ARSENAL", target: "#ch-02" },
+  { id: "03", label: "FEATURED BUILDS", shortLabel: "BUILDS", target: "#ch-03" },
+  { id: "04", label: "RESEARCH & EDUCATION", shortLabel: "RESEARCH", target: "#ch-04" },
+  { id: "05", label: "INITIATE CONTACT", shortLabel: "CONTACT", target: "#ch-05" },
 ];
 
 export const HERO_CARDS = [
-  { label: "Python", color: "#ff2a54", depth: 30, x: 4, y: 36, delay: 0 },
-  { label: "PyTorch", color: "#ff2a54", depth: 46, x: 16, y: 72, delay: 0.6 },
-  { label: "LangChain", color: "#7928ca", depth: 22, x: 15, y: 44, delay: 1.1 },
-  { label: "FastAPI", color: "#00f0ff", depth: 36, x: 80, y: 30, delay: 0.3 },
-  { label: "Claude", color: "#ff2a54", depth: 26, x: 84, y: 62, delay: 0.9 },
-  { label: "Docker", color: "#00f0ff", depth: 42, x: 74, y: 82, delay: 1.4 },
-  { label: "React", color: "#00f0ff", depth: 20, x: 66, y: 12, delay: 0.5 },
+  { label: "Python", color: "#22d3ee", depth: 30, x: 5, y: 54, delay: 0 },
+  { label: "LangChain", color: "#8b5cf6", depth: 22, x: 16, y: 60, delay: 0.9 },
+  { label: "PyTorch", color: "#f43f5e", depth: 44, x: 25, y: 69, delay: 0.5 },
+  { label: "React", color: "#22d3ee", depth: 20, x: 64, y: 20, delay: 0.4 },
+  { label: "FastAPI", color: "#22d3ee", depth: 36, x: 82, y: 56, delay: 0.2 },
+  { label: "Claude", color: "#8b5cf6", depth: 26, x: 77, y: 67, delay: 1.0 },
+  { label: "Docker", color: "#10b981", depth: 42, x: 68, y: 77, delay: 1.3 },
 ];
 
 export const STATS = [
@@ -42,39 +42,52 @@ export const EXPERIENCE = [
   {
     company: "Amazon Development Centre",
     role: "Machine Learning Data Associate II",
-    team: "AGI Data Services",
+    team: "AGI Data Services · Chennai",
     period: "MAR 2025 — NOV 2025",
     description:
-      "Engineered RAG pipelines, LLM evaluation workflows, and high-precision AI data systems for production use.",
-    tags: ["RAG Pipelines", "LLM Evaluation", "AI Data Systems"],
-    accent: "#ff2a54",
+      "Contributed to multi-million-token LLM training-data pipelines supporting Amazon Nova and Claude model datasets, while optimizing production RAG workflows and hallucination evaluation.",
+    highlights: [
+      "Built and optimized LangChain + vector database RAG workflows, cutting document retrieval latency by 40%.",
+      "Implemented programmatic integrity checks and output validation, reducing model hallucinations by 22%.",
+      "Developed Python benchmarking scripts (+35% faster evaluation) and automated GitLab CI + Docker ingestion (2+ weeks shorter retraining cycles).",
+    ],
+    tags: ["Amazon Nova & Claude", "RAG Pipelines", "LLM Evaluation", "GitLab CI & Docker"],
+    accent: "#22d3ee",
   },
   {
     company: "Snorkel AI",
     role: "Expert Contributor",
-    team: "Project Otter",
+    team: "Project Otter · Remote",
     period: "CONTRIBUTOR",
     description:
-      "Authored and solved complex machine-learning benchmark tasks inside isolated Docker sandboxes.",
-    tags: ["ML Benchmarks", "Docker", "Task Authoring"],
-    accent: "#7928ca",
+      "Authored and solved complex machine-learning engineering benchmark tasks inside isolated Docker sandboxes to evaluate frontier model reasoning.",
+    highlights: [
+      "Built deterministic verification harnesses covering multi-step ML debugging, model training, and data-pipeline edge cases.",
+      "Reviewed and validated complex code reasoning paths inside reproducible containerized environments.",
+    ],
+    tags: ["ML Benchmarks", "Docker Sandboxes", "Task Authoring"],
+    accent: "#8b5cf6",
   },
   {
     company: "Brainvoice.ai",
-    role: "AI & Software Engineering Collaborator",
-    team: "Early-stage startup",
-    period: "2023 — 2025",
+    role: "Associate Developer (AI & Software)",
+    team: "Core Engineering · Chennai",
+    period: "OCT 2023 — JAN 2025",
     description:
-      "Worked alongside senior developers on backend architecture, conversational intelligence, and AI product features.",
-    tags: ["Backend Architecture", "AI Features", "Speech Analytics"],
-    accent: "#00f0ff",
+      "Architected and deployed Python conversational intelligence, speech analytics workflows, and scalable ML backend pipelines alongside senior engineers.",
+    highlights: [
+      "Deployed ML-driven algorithmic targeting workflows that reduced lead-generation expenses by 96%.",
+      "Modernized legacy reporting systems and cloud infrastructure, cutting operational overhead and compute costs by 30%.",
+    ],
+    tags: ["Conversational AI", "Speech Analytics", "Python Backends", "Cloud Optimization"],
+    accent: "#10b981",
   },
 ];
 
 export const SKILL_CATEGORIES = [
   {
     name: "Generative AI & LLMs",
-    color: "#ff2a54",
+    color: "#22d3ee",
     items: [
       "RAG Architecture",
       "LangChain",
@@ -82,15 +95,15 @@ export const SKILL_CATEGORIES = [
       "LlamaIndex",
       "MCP",
       "Claude 3.5 / 3.7",
+      "Amazon Nova",
       "Llama 3",
-      "GPT-4o",
       "Ragas",
       "DeepEval",
     ],
   },
   {
     name: "Full-Stack & 3D Web",
-    color: "#00f0ff",
+    color: "#8b5cf6",
     items: [
       "React",
       "Three.js",
@@ -106,7 +119,7 @@ export const SKILL_CATEGORIES = [
   },
   {
     name: "Deep Learning & ML",
-    color: "#7928ca",
+    color: "#10b981",
     items: [
       "PyTorch",
       "TensorFlow",
@@ -124,9 +137,9 @@ export const PROJECTS = [
     title: "VARYNT AI",
     subtitle: "Lead Qualification & Smart Response SaaS",
     description:
-      "AI lead scoring and smart-response backend built with Python, Flask, Pydantic, and SQLite.",
+      "AI lead scoring and smart-response backend built with Python, Flask, Pydantic, and SQLite for instant inbound qualification.",
     stack: ["Python", "Flask", "Pydantic", "SQLite"],
-    accent: "#ff2a54",
+    accent: "#22d3ee",
     image: "/assets/images/engineering-platform.webp",
     imageAlt: "AI product dashboard representing Varynt AI",
   },
@@ -135,33 +148,44 @@ export const PROJECTS = [
     title: "JOB APPLICATION AGENT",
     subtitle: "Autonomous Browser Agent",
     description:
-      "Local automation agent using Playwright and structured validation to extract and populate complex web forms.",
+      "Local browser automation agent using Playwright, Pydantic v2 validation, and SQLite audit logging to extract and populate complex multi-step forms.",
     stack: ["Python", "Playwright", "Pydantic v2", "SQLite"],
-    accent: "#7928ca",
-    image: "/assets/images/project-8.jpg",
-    imageAlt: "Predictive application interface",
+    accent: "#8b5cf6",
+    image: "/assets/images/job-agent-preview.svg",
+    imageAlt: "Autonomous Playwright browser agent pipeline and validation log",
   },
   {
     index: "03",
     title: "FIRST500DAYS",
-    subtitle: "Open-Source LLM Application",
+    subtitle: "Healthcare Agentic AI Multiturn RAG",
     description:
-      "Interactive conversational platform combining Streamlit with language-model experiences.",
-    stack: ["Python", "Streamlit", "LLM"],
-    accent: "#00f0ff",
+      "Multi-turn RAG chatbot delivering context-aware maternal and infant care guidance grounded in indexed clinical guidelines with privacy guardrails.",
+    stack: ["Python", "Streamlit", "Vector DB", "RAG Guardrails"],
+    accent: "#10b981",
     image: "/assets/images/healthcare-chatbot.jpg",
-    imageAlt: "Healthcare conversational AI interface",
+    imageAlt: "Healthcare conversational AI interface for First500Days",
   },
   {
     index: "04",
     title: "LSTM-XGBOOST FUSION",
     subtitle: "Smart Farming Decision-Fusion Engine",
     description:
-      "Predictive resource-optimization system, peer-reviewed and presented at AGNI-S 2026 at NIT Trichy.",
-    stack: ["LSTM", "XGBoost", "Decision Fusion"],
-    accent: "#10b981",
+      "Hybrid LSTM + XGBoost forecasting system with SHAP interpretability and real-time Flask irrigation scheduling — 18% lower error, presented at AGNI-S 2026 (NIT Trichy).",
+    stack: ["LSTM", "XGBoost", "SHAP", "Flask", "SQLite"],
+    accent: "#22d3ee",
     image: "/assets/images/research-dashboard.01jpg.jpeg",
-    imageAlt: "Research visualization for the LSTM-XGBoost project",
+    imageAlt: "Research visualization for the LSTM-XGBoost Decision Fusion project",
+  },
+  {
+    index: "05",
+    title: "FREIGHT LOAD-MATCHING PLATFORM",
+    subtitle: "Founder Build · Broker-Free Logistics Marketplace",
+    description:
+      "India-focused logistics platform connecting shippers directly with truck operators using geolocation nearby-load discovery, bidding, and GPS tracking.",
+    stack: ["Python", "REST APIs", "PostgreSQL", "Geolocation"],
+    accent: "#8b5cf6",
+    image: "/assets/images/freight-preview.svg",
+    imageAlt: "Freight load-matching route and bidding architecture preview",
   },
 ];
 
@@ -170,15 +194,15 @@ export const EDUCATION = [
     degree: "M.Tech in Artificial Intelligence",
     school: "SRM Institute of Science and Technology",
     period: "2023 — 2026",
-    note: "Applied AI research and large-scale machine-learning systems.",
-    accent: "#ff2a54",
+    note: "Applied AI research, LLM evaluation, and large-scale machine-learning systems.",
+    accent: "#22d3ee",
   },
   {
     degree: "B.E. in Mechanical Engineering",
     school: "Sri Krishna College of Technology",
     period: "GRADUATED",
     note: "Engineering fundamentals, analytical thinking, and system design.",
-    accent: "#7928ca",
+    accent: "#8b5cf6",
   },
 ];
 
@@ -192,7 +216,7 @@ export const MARQUEE_ITEMS = [
   "LANGCHAIN",
   "DOCKER",
   "MULTIMODAL AI",
-  "THREE.JS",
+  "PLAYWRIGHT AGENTS",
 ];
 
 export const FOUNDER_SERVICES = [

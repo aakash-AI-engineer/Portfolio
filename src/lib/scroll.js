@@ -27,13 +27,18 @@ export function initScroll() {
 export function scrollToTarget(target) {
   if (!target) return;
   window.history.replaceState(null, "", target);
+  const isTop = target === "#ch-00";
   if (lenis) {
-    lenis.scrollTo(target, { offset: -72, duration: 1.25 });
+    lenis.scrollTo(isTop ? 0 : target, { offset: isTop ? 0 : -72, duration: 1.15 });
   } else {
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ? "auto"
       : "smooth";
-    document.querySelector(target)?.scrollIntoView({ behavior });
+    if (isTop) {
+      window.scrollTo({ top: 0, behavior });
+    } else {
+      document.querySelector(target)?.scrollIntoView({ behavior });
+    }
   }
 }
 

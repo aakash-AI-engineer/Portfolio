@@ -5,9 +5,9 @@ export default {
     extend: {
       colors: {
         void: "#050508",
-        crimson: "#ff2a54",
-        cyan: "#00f0ff",
-        violet: "#7928ca",
+        crimson: "#f43f5e",
+        cyan: "#22d3ee",
+        violet: "#8b5cf6",
       },
       fontFamily: {
         sans: ["Inter", "sans-serif"],

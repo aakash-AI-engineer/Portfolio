@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090b16" />
+      <stop offset="100%" stop-color="#111024" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#090b16" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  <rect width="800" height="500" fill="url(#glow)" />
+  <rect x="64" y="54" width="672" height="392" rx="18" fill="#0d1120" stroke="#22d3ee" stroke-opacity="0.32" />
+  <circle cx="96" cy="84" r="6" fill="#f43f5e" />
+  <circle cx="118" cy="84" r="6" fill="#fbbf24" />
+  <circle cx="140" cy="84" r="6" fill="#10b981" />
+  <text x="176" y="89" fill="#94a3b8" font-family="monospace" font-size="14">playwright_agent.py — pydantic_v2 schema validator</text>
+  <line x1="64" y1="110" x2="736" y2="110" stroke="#ffffff" stroke-opacity="0.08" />
+
+  <rect x="96" y="138" width="290" height="270" rx="12" fill="#080b14" stroke="#8b5cf6" stroke-opacity="0.38" />
+  <text x="118" y="170" fill="#22d3ee" font-family="monospace" font-size="13">DOM EXTRACTION PIPELINE</text>
+  <rect x="118" y="192" width="246" height="42" rx="8" fill="#13192e" stroke="#22d3ee" stroke-opacity="0.28" />
+  <text x="134" y="218" fill="#e2e8f0" font-family="monospace" font-size="13">1. Inspect Form Controls</text>
+  <rect x="118" y="250" width="246" height="42" rx="8" fill="#13192e" stroke="#8b5cf6" stroke-opacity="0.28" />
+  <text x="134" y="276" fill="#e2e8f0" font-family="monospace" font-size="13">2. Pydantic v2 Validation</text>
+  <rect x="118" y="308" width="246" height="42" rx="8" fill="#13192e" stroke="#10b981" stroke-opacity="0.38" />
+  <text x="134" y="334" fill="#34d399" font-family="monospace" font-size="13">3. SQLite Audit &amp; Fill</text>
+
+  <rect x="414" y="138" width="290" height="270" rx="12" fill="#080b14" stroke="#22d3ee" stroke-opacity="0.28" />
+  <text x="436" y="170" fill="#a78bfa" font-family="monospace" font-size="13">LIVE EXECUTION LOG</text>
+  <text x="436" y="206" fill="#94a3b8" font-family="monospace" font-size="13">$ agent run --headless</text>
+  <text x="436" y="238" fill="#22d3ee" font-family="monospace" font-size="13">[ok] parsed 14 form fields</text>
+  <text x="436" y="268" fill="#22d3ee" font-family="monospace" font-size="13">[ok] schema check passed</text>
+  <text x="436" y="298" fill="#34d399" font-family="monospace" font-size="13">[ok] populated &amp; logged</text>
+  <rect x="436" y="330" width="246" height="46" rx="8" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.45" />
+  <text x="468" y="358" fill="#34d399" font-family="monospace" font-size="14" font-weight="bold">STATUS: 100% VALIDATED</text>
+</svg>

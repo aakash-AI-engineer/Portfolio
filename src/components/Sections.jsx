@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowDown,
@@ -28,7 +28,6 @@ const reveal = {
   hidden: { opacity: 0, y: 22 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.2, 0.7, 0.2, 1] } },
 };
-const HeroScene = lazy(() => import("./ParticleField.jsx"));
 
 export function GrainOverlay() {
   return <div className="grain-overlay" aria-hidden="true" />;
@@ -63,9 +62,8 @@ export function CustomCursor() {
 export function Navbar() {
   return (
     <header className="site-header">
-      <a className="wordmark" href="#ch-00" aria-label="Aakash home">
-        <span className="wordmark-icon"><Code2 size={22} /></span>
-        <span>{PROFILE.short}<small>.AI // PORTFOLIO</small></span>
+      <a className="wordmark" href="#ch-00" onClick={(event) => navigateClick(event, "#ch-00")} aria-label="Back to top">
+        <span><small className="wordmark-solo">AI // PORTFOLIO</small></span>
       </a>
       <span className="header-availability"><span className="live-dot" /> OPEN TO WORK</span>
       <a className="header-contact" href={PROFILE.whatsapp} target="_blank" rel="noopener noreferrer">
@@ -110,25 +108,67 @@ function resetMagnetic(event) {
 }
 
 export function Hero() {
+  const heroRef = useRef(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".hero-wordmark",
+        { xPercent: -50, yPercent: -50, opacity: 0, y: 20, scale: 0.96 },
+        { xPercent: -50, yPercent: -50, opacity: 0.8, y: 0, scale: 1, duration: 1.05, ease: "power3.out" }
+      );
+      gsap.fromTo(
+        ".hero-portrait",
+        { opacity: 0, y: 36, scale: 0.94 },
+        { opacity: 1, y: 0, scale: 1, duration: 1.1, delay: 0.12, ease: "power3.out" }
+      );
+      gsap.to(".hero-wordmark", {
+        xPercent: -50,
+        yPercent: -50,
+        y: -28,
+        opacity: 0.44,
+        scrollTrigger: {
+          trigger: "#ch-00",
+          start: "20% top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+      gsap.to(".hero-portrait", {
+        y: -18,
+        scale: 1.03,
+        scrollTrigger: {
+          trigger: "#ch-00",
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="hero" id="ch-00">
+    <section className="hero" id="ch-00" ref={heroRef}>
       <div className="hero-coordinate" aria-hidden="true">SYS.LOC: 10.79° N, 78.70° E</div>
       <div className="hero-wordmark" aria-hidden="true">
         <span>AAKASH</span>
-        <span>AI <i>// PORTFOLIO</i></span>
+        <span>AI <i>PORTFOLIO</i></span>
       </div>
-      <div className="hero-grid-floor" aria-hidden="true" />
-      <Suspense fallback={<div className="hero-scene hero-scene-fallback" aria-hidden="true" />}>
-        <HeroScene />
-      </Suspense>
+      <div className="hero-grid-floor" aria-hidden="true">
+        <div className="hero-floor-stage" />
+      </div>
       <div className="hero-portrait" aria-label={`${PROFILE.name}, ${PROFILE.role}`}>
         <div className="portrait-glow" />
-        <img src="/assets/images/profile-portrait.png" alt={PROFILE.name} />
+        <div className="portrait-floor-shadow" aria-hidden="true" />
+        <img src="/assets/images/hero-character.webp" alt={PROFILE.name} />
       </div>
       <div className="hero-copy">
         <p className="hero-greeting">// HELLO, I&apos;M</p>
-        <h1>AAKASH</h1>
-        <p className="hero-role"><span className="live-dot" /> AI ENGINEER &amp; CREATIVE DEVELOPER</p>
+        <h1>AI ENGINEER</h1>
+        <p className="hero-role"><span className="live-dot" /> CREATIVE DEVELOPER &amp; ML BUILDER</p>
         <p className="hero-tagline">FULL-STACK &amp; 3D WEB <i>//</i> EX-AMAZON</p>
       </div>
       <div className="hero-stats" aria-label="Career highlights">
@@ -198,6 +238,13 @@ export function Experience() {
             <h3>{item.company}</h3>
             <p className="experience-role">{item.role}</p>
             <p className="body-copy">{item.description}</p>
+            {item.highlights?.length ? (
+              <ul className="experience-highlights">
+                {item.highlights.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            ) : null}
             <div className="tag-row">{item.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>
             <span className="experience-index">{String(index + 1).padStart(2, "0")}</span>
           </motion.article>
@@ -378,6 +425,8 @@ export function Skills() {
 export function Projects() {
   const section = useRef(null);
   const track = useRef(null);
+  const viewport = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(1);
 
   useEffect(() => {
     const media = gsap.matchMedia();
@@ -395,6 +444,13 @@ export function Projects() {
           scrub: 0.8,
           invalidateOnRefresh: true,
           anticipatePin: 1,
+          onUpdate: (self) => {
+            const idx = Math.min(
+              PROJECTS.length,
+              Math.max(1, Math.round(self.progress * (PROJECTS.length - 1)) + 1),
+            );
+            setActiveIndex(idx);
+          },
         },
       });
       return () => tween.scrollTrigger?.kill();
@@ -402,33 +458,58 @@ export function Projects() {
     return () => media.revert();
   }, []);
 
+  const handleViewportScroll = () => {
+    const el = viewport.current;
+    if (!el) return;
+    const card = el.querySelector(".project-card");
+    const step = (card?.getBoundingClientRect().width || 320) + 13;
+    const idx = Math.min(PROJECTS.length, Math.max(1, Math.round(el.scrollLeft / step) + 1));
+    setActiveIndex(idx);
+  };
+
   return (
     <section className="content-section projects-section" id="ch-03" ref={section}>
       <div className="projects-heading">
         <SectionHeading number="03" kicker="CH.03 //" title="FEATURED BUILDS" description="Selected work — shipped, benchmarked and peer-reviewed." />
-        <span className="project-counter">01 <i>/</i> 04</span>
+        <span className="project-counter">{String(activeIndex).padStart(2, "0")} <i>/</i> {String(PROJECTS.length).padStart(2, "0")}</span>
       </div>
-      <div className="project-viewport">
+      <div className="project-viewport" ref={viewport} onScroll={handleViewportScroll}>
         <div className="project-track" ref={track}>
-          {PROJECTS.map((project) => (
+          {PROJECTS.map((project) => {
+            const demoHref =
+              project.demo ||
+              `${PROFILE.whatsapp.split("?")[0]}?text=${encodeURIComponent(`Hi Aakash, I'd like a quick walkthrough of ${project.title}.`)}`;
+            return (
             <article className="project-card tilt-card" key={project.index} onPointerMove={updateParallax} onPointerLeave={resetParallax}>
-              <div className="project-image-wrap" style={{ "--accent": project.accent }}>
+              <a
+                className="project-image-wrap"
+                style={{ "--accent": project.accent }}
+                href={demoHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Request walkthrough for ${project.title}`}
+              >
                 <img src={project.image} alt={project.imageAlt} loading="lazy" />
-                <span className="project-number">{project.index} / 04</span>
+                <span className="project-number">{project.index} / {String(PROJECTS.length).padStart(2, "0")}</span>
                 <span className="project-image-mark"><ArrowUpRight size={19} /></span>
-              </div>
+              </a>
               <div className="project-copy">
                 <p className="project-subtitle">{project.subtitle}</p>
                 <h3>{project.title}</h3>
                 <p className="body-copy">{project.description}</p>
                 <div className="tag-row">{project.stack.map((item) => <span className="tag" key={item}>{item}</span>)}</div>
                 <div className="project-links">
-                  {project.demo ? <a href={project.demo} target="_blank" rel="noopener noreferrer">LIVE DEMO <ArrowUpRight size={14} /></a> : <span aria-disabled="true" title="Demo link not provided">LIVE DEMO <ArrowUpRight size={14} /></span>}
-                  {project.repo ? <a href={project.repo} target="_blank" rel="noopener noreferrer">GITHUB <Code2 size={14} /></a> : <span aria-disabled="true" title="Repository link not provided">GITHUB <Code2 size={14} /></span>}
+                  <a href={demoHref} target="_blank" rel="noopener noreferrer">
+                    {project.demo ? "LIVE DEMO" : "REQUEST DEMO"} <ArrowUpRight size={14} />
+                  </a>
+                  <a href={project.repo || PROFILE.github} target="_blank" rel="noopener noreferrer">
+                    GITHUB <Code2 size={14} />
+                  </a>
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
           <a className="project-card project-cta-card" href={PROFILE.whatsapp} target="_blank" rel="noopener noreferrer">
             <span>YOUR BUILD</span>
             <strong>HERE?</strong>
@@ -518,7 +599,7 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="site-footer section-shell">
-      <a className="wordmark" href="#ch-00" onClick={(event) => navigateClick(event, "#ch-00")}><span className="wordmark-icon">A</span><span>{PROFILE.short}<small>ENGINEERING / 3D</small></span></a>
+      <a className="wordmark" href="#ch-00" onClick={(event) => navigateClick(event, "#ch-00")}><span>{PROFILE.short}<small>ENGINEERING / 3D</small></span></a>
       <p>Designed with intent. Built with curiosity.</p>
       <a href="#ch-00" onClick={(event) => navigateClick(event, "#ch-00")}>BACK TO TOP <ArrowUpRight size={14} /></a>
     </footer>
