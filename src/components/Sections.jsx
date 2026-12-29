@@ -123,23 +123,26 @@ export function Hero() {
         { opacity: 0, y: 36, scale: 0.94 },
         { opacity: 1, y: 0, scale: 1, duration: 1.1, delay: 0.12, ease: "power3.out" }
       );
-      gsap.to(".hero-wordmark", {
+      // Explicit start values: otherwise the scrubbed tweens record the intro's hidden state.
+      gsap.fromTo(".hero-wordmark", { xPercent: -50, yPercent: -50, y: 0, opacity: 0.8 }, {
         xPercent: -50,
         yPercent: -50,
         y: -28,
         opacity: 0.44,
+        immediateRender: false,
         scrollTrigger: {
-          trigger: "#ch-00",
+          trigger: heroRef.current,
           start: "20% top",
           end: "bottom top",
           scrub: true,
         },
       });
-      gsap.to(".hero-portrait", {
+      gsap.fromTo(".hero-portrait", { y: 0, scale: 1 }, {
         y: -18,
         scale: 1.03,
+        immediateRender: false,
         scrollTrigger: {
-          trigger: "#ch-00",
+          trigger: heroRef.current,
           start: "top top",
           end: "bottom top",
           scrub: true,
